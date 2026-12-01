@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fresh minimal sunrise countdown to New Year's Day in crisp white and warm gold." />
+  <title>New Year's Day Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimalist Sunrise Rays & Horizon Glow -->
+  <div class="sunrise-scene" aria-hidden="true">
+    <div class="sun-rays"></div>
+    <div class="sun-core"></div>
+    <div class="horizon-mist"></div>
+  </div>
+
+  <!-- Minimal Controls -->
+  <div class="controls" role="toolbar" aria-label="Countdown controls">
+    <button id="sound-btn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle sunrise chimes" title="Sound: Off">
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+    </button>
+    <button id="share-btn" class="ctrl-btn" type="button" aria-label="Copy link" title="Copy Link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg>
+    </button>
+    <button id="fullscreen-btn" class="ctrl-btn" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+      <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+      <svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20" />
+        <polyline points="20 10 14 10 14 4" />
+        <line x1="14" y1="10" x2="21" y2="3" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="final-pulse" class="final-pulse" aria-hidden="true"></div>
+
+  <main class="stage" id="stage">
+    <header class="hero-header">
+      <div class="sun-mark" aria-hidden="true">☀</div>
+      <p class="eyebrow" id="target-date-label">January 1</p>
+      <h1 class="title">New Year's Day</h1>
+      <div id="milestone-badge" class="milestone-badge" hidden></div>
+    </header>
+
+    <section class="countdown" id="countdown" aria-live="polite" aria-atomic="true" aria-label="Time remaining until New Year's Day">
+      <div class="dawn-card" data-unit="days">
+        <div class="digits" id="days-digits"></div>
+        <span class="unit-label">Days</span>
+      </div>
+      <div class="dawn-card" data-unit="hours">
+        <div class="digits" id="hours-digits"></div>
+        <span class="unit-label">Hours</span>
+      </div>
+      <div class="dawn-card" data-unit="minutes">
+        <div class="digits" id="minutes-digits"></div>
+        <span class="unit-label">Minutes</span>
+      </div>
+      <div class="dawn-card" data-unit="seconds">
+        <div class="digits" id="seconds-digits"></div>
+        <span class="unit-label">Seconds</span>
+      </div>
+    </section>
+
+    <div class="progress-wrap" aria-label="Progress toward New Year's Day">
+      <div class="progress-meta">
+        <span id="progress-label">A new chapter rising</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <p class="fact-line" id="fact-text" aria-live="polite"></p>
+  </main>
+
+  <section class="celebration" id="celebration" aria-live="assertive" hidden>
+    <div class="celebration-sheet">
+      <span class="sun-mark large" aria-hidden="true">☀</span>
+      <h2 class="celebration-title" id="celebration-title">Happy New Year's Day!</h2>
+      <p class="celebration-sub">A clean page, a golden dawn, and 365 sunlit possibilities ahead of you.</p>
+      <p class="celebration-hint">Tap anywhere for rays of morning gold</p>
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
